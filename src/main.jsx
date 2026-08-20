@@ -31,7 +31,7 @@ const games = [
     kicker: "Driving game • Web",
     description:
       "A driving-game project built around traffic, roads, cars, signals, and arcade-style action.",
-    play: "https://github.com/riodebajyoti/datta_cars-",
+    play: "https://riodebajyoti.github.io/datta_cars-/",
     repo: "https://github.com/riodebajyoti/datta_cars-",
     icon: "🏎️",
     tags: ["Driving", "Traffic", "Game Design"],
