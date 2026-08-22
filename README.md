@@ -1,4 +1,4 @@
-# Rio Creator Portfolio
+# Rio Creator
 
 A responsive one-page portfolio built with React, Vite, and Motion.
 
