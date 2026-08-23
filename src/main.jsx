@@ -339,17 +339,22 @@ function App() {
           >
             <p className="eyebrow">What’s next?</p>
             <h2>Keep building. Keep learning.</h2>
-            <p>See the code, follow the updates, and check out what I create next.</p>
-            <a className="button primary" href="https://github.com/riodebajyoti" target="_blank" rel="noreferrer">
-              Open my GitHub <Arrow />
-            </a>
+            <p>See the code, follow the updates, or get in touch about what I create next.</p>
+            <div className="closing-actions">
+              <a className="button primary" href="mailto:rio@riodatta.com">
+                Email me
+              </a>
+              <a className="button ghost" href="https://github.com/riodebajyoti" target="_blank" rel="noreferrer">
+                Open my GitHub <Arrow />
+              </a>
+            </div>
           </motion.div>
         </section>
       </main>
 
       <footer className="footer">
         <div className="brand"><span className="brand-mark">R</span><span>RIO<span className="brand-dot">.</span></span></div>
-        <p>Games • Code • Music</p>
+        <a href="mailto:rio@riodatta.com">rio@riodatta.com</a>
         <a href="#top">Back to top ↑</a>
       </footer>
     </div>

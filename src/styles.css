@@ -209,6 +209,7 @@ button { font: inherit; }
 .closing-card { text-align: center; padding: 80px 30px; border: 1px solid var(--line); border-radius: 32px; background: linear-gradient(145deg, rgba(104,247,180,.07), rgba(111,199,255,.04)); }
 .closing-card p:not(.eyebrow) { color: var(--muted); margin: 22px auto 30px; }
 .closing-card .button { min-width: 190px; }
+.closing-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
 .footer {
   width: min(var(--max), calc(100% - 48px)); margin: 0 auto; min-height: 110px; border-top: 1px solid var(--line);
