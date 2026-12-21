@@ -62,19 +62,6 @@ const games = [
       "Formula"
     ],
     "tone": "amber"
-  },
-  {
-    "title": "Datta Flight Simulator",
-    "kicker": "Flight simulator • Canvas",
-    "description": "Take off, fly a route, and practice landing in a passenger airliner.",
-    "play": "https://riodebajyoti.github.io/datta-flight-sumiulator/",
-    "repo": "https://github.com/riodebajyoti/datta-flight-sumiulator",
-    "icon": "✈️",
-    "tags": [
-      "Flight",
-      "Simulation"
-    ],
-    "tone": "emerald"
   }
 ];
 
