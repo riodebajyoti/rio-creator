@@ -37,7 +37,140 @@ const games = [
     tags: ["Driving", "Traffic", "Game Design"],
     tone: "amber",
   },
+  {
+    "title": "Futuristic City Explorer",
+    "kicker": "City exploration • Driving",
+    "description": "Explore a futuristic city from behind the wheel.",
+    "play": "https://riodebajyoti.github.io/futeristic-city-exploreer/",
+    "repo": "https://github.com/riodebajyoti/futeristic-city-exploreer",
+    "icon": "🌆",
+    "tags": [
+      "Exploration",
+      "Driving"
+    ],
+    "tone": "sky"
+  },
+  {
+    "title": "APEX RUSH",
+    "kicker": "Formula racing • Web",
+    "description": "A Formula racing game from the Datta F1 project.",
+    "play": "https://riodebajyoti.github.io/datta-f1-/",
+    "repo": "https://github.com/riodebajyoti/datta-f1-",
+    "icon": "🏁",
+    "tags": [
+      "Racing",
+      "Formula"
+    ],
+    "tone": "amber"
+  },
+  {
+    "title": "Datta Flight Simulator",
+    "kicker": "Flight simulator • Canvas",
+    "description": "Take off, fly a route, and practice landing in a passenger airliner.",
+    "play": "https://riodebajyoti.github.io/datta-flight-sumiulator/",
+    "repo": "https://github.com/riodebajyoti/datta-flight-sumiulator",
+    "icon": "✈️",
+    "tags": [
+      "Flight",
+      "Simulation"
+    ],
+    "tone": "emerald"
+  }
 ];
+
+const addOns = [
+  {
+    "title": "Wardenbreaker",
+    "kicker": "Minecraft Bedrock • Add-on",
+    "description": "A Bedrock add-on project for taking on the Warden in Minecraft.",
+    "repo": "https://github.com/riodebajyoti/Wardenbreaker",
+    "icon": "🧩",
+    "tags": [
+      "Minecraft",
+      "Bedrock"
+    ],
+    "tone": "emerald"
+  }
+];
+const moreProjects = [
+  {
+    "title": "Survive the Night",
+    "kicker": "Mine Build Defeat • Movie",
+    "description": "A chapter-based movie animated inside the Mine Build Defeat world.",
+    "play": "https://riodebajyoti.github.io/mine-build-defeat-movie/",
+    "action": "Watch movie",
+    "repo": "https://github.com/riodebajyoti/mine-build-defeat-movie",
+    "icon": "🎬",
+    "tags": [
+      "Film",
+      "Animation"
+    ],
+    "tone": "sky"
+  },
+  {
+    "title": "Joke AI",
+    "kicker": "Interactive joke app",
+    "description": "Guess punchlines, ask for a joke, or try knock-knock mode.",
+    "play": "https://riodebajyoti.github.io/joke-ai/",
+    "action": "Open app",
+    "repo": "https://github.com/riodebajyoti/joke-ai",
+    "icon": "😄",
+    "tags": [
+      "Web App",
+      "Jokes"
+    ],
+    "tone": "amber"
+  },
+  {
+    "title": "Mine Build Defeat Prototype",
+    "kicker": "GitHub prototype",
+    "description": "A separate experimental build, available as source code.",
+    "repo": "https://github.com/riodebajyoti/mine-build-defeat-",
+    "icon": "🧪",
+    "tags": [
+      "Prototype",
+      "Source Code"
+    ],
+    "tone": "emerald"
+  }
+];
+const journalBase = 'https://riodebajyoti.github.io/journal/';
+const journalEntries = [
+  { title: 'North Sentinel', category: '01 · Geography', image: 'island.jpg', page: 'north-sentinel.html', description: 'A protected island, the Sentinelese, and the reef that surrounds their home.' },
+];
+const portfolioSections = [
+  ['games', 'Games'], ['add-ons', 'Add-ons'], ['projects', 'Projects'], ['journal', 'Journal'], ['about', 'About'], ['music', 'Music'],
+];
+
+function Collection({ id, kicker, title, description, items }) {
+  return <section id={id} className="section projects-section rio-extra" aria-labelledby={id+'-heading'}>
+    <div className="section-heading">
+      <div><p className="eyebrow">{kicker}</p><h2 id={id+'-heading'}>{title}</h2></div>
+      <p className="section-copy">{description}</p>
+    </div>
+    <div className="game-grid">{items.map((item, index) => <GameCard key={item.repo} game={item} index={index} />)}</div>
+  </section>;
+}
+
+function JournalSection() {
+  const [open, setOpen] = useState(null);
+  return <section id="journal" className="section projects-section rio-extra" aria-labelledby="journal-heading">
+    <div className="section-heading"><div><p className="eyebrow">Field guides &amp; articles</p><h2 id="journal-heading">Journal</h2></div><p className="section-copy">A growing collection of articles on different topics.</p></div>
+    <div className="rio-journal-list">
+      {journalEntries.map((entry) => {
+        const selected = open === entry.page;
+        const panel = 'journal-reader-'+entry.page.replace('.html','');
+        return <article className="bento rio-journal-card" key={entry.page}>
+          <div className="rio-journal-intro"><img loading="lazy" src={journalBase+entry.image} alt="Satellite view of North Sentinel Island" />
+            <div><p className="eyebrow">{entry.category}</p><h3>{entry.title}</h3><p>{entry.description}</p>
+            <div className="card-actions"><button type="button" className="button primary small" aria-expanded={selected} aria-controls={panel} onClick={() => setOpen(selected ? null : entry.page)}>{selected ? 'Close article' : 'Read article'}</button><a className="text-link" href={journalBase+entry.page} target="_blank" rel="noreferrer">Open in new tab <Arrow /></a></div></div>
+          </div>
+          <div id={panel} hidden={!selected}>{selected && <iframe className="rio-journal-frame" title={entry.title+' article'} src={journalBase+entry.page} />}</div>
+        </article>;
+      })}
+    </div>
+  </section>;
+}
 
 const floatingBits = ["</>", "♫", "★", "01", "⚡", "◆"];
 
@@ -67,7 +200,7 @@ function GameCard({ game, index }) {
         >
           {game.icon}
         </motion.div>
-        <span className="game-index">0{index + 1}</span>
+        <span className="game-index">{String(index + 1).padStart(2, "0")}</span>
       </div>
 
       <p className="eyebrow">{game.kicker}</p>
@@ -79,9 +212,7 @@ function GameCard({ game, index }) {
       </div>
 
       <div className="card-actions">
-        <a className="button primary small" href={game.play} target="_blank" rel="noreferrer">
-          {game.title === "Datta Cars" ? "View project" : "Play game"} <Arrow />
-        </a>
+        {game.play && <a className="button primary small" href={game.play} target="_blank" rel="noreferrer">{game.action || "Play game"} <Arrow /></a>}
         <a className="text-link" href={game.repo} target="_blank" rel="noreferrer">
           GitHub <Arrow />
         </a>
@@ -105,6 +236,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <style>{".desktop-links{gap:clamp(9px,1.6vw,23px)}main section[id]{scroll-margin-top:92px}.rio-extra{padding-top:68px;padding-bottom:42px}.rio-journal-list{display:grid;gap:18px}.rio-journal-card{padding:clamp(14px,3vw,30px)}.rio-journal-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(14px,3vw,30px);align-items:center}.rio-journal-intro img{width:100%;height:190px;object-fit:cover;border-radius:13px}.rio-journal-intro h3{margin:.12em 0;font-size:clamp(1.55rem,4vw,2.55rem)}.rio-journal-intro p{color:#c9d5e6}.rio-journal-frame{display:block;width:100%;height:clamp(480px,80vh,850px);border:0;margin-top:22px;border-radius:13px;background:#f3f6f1}.rio-journal-intro button{cursor:pointer;font-family:inherit}@media(max-width:600px){.rio-journal-intro{grid-template-columns:1fr}.rio-journal-intro img{height:158px}}"}</style>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
 
       <header className="nav-wrap">
@@ -115,9 +247,7 @@ function App() {
           </a>
 
           <div className="desktop-links">
-            <a href="#games">Games</a>
-            <a href="#about">About</a>
-            <a href="#music">Music</a>
+            {portfolioSections.map(([id, label]) => <a key={id} href={"#"+id}>{label}</a>)}
             <a className="nav-cta" href="https://github.com/riodebajyoti" target="_blank" rel="noreferrer">
               GitHub <Arrow />
             </a>
@@ -142,9 +272,7 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
             >
-              <a href="#games" onClick={() => setMenuOpen(false)}>Games</a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-              <a href="#music" onClick={() => setMenuOpen(false)}>Music</a>
+              {portfolioSections.map(([id, label]) => <a key={id} href={"#"+id} onClick={() => setMenuOpen(false)}>{label}</a>)}
               <a href="https://github.com/riodebajyoti" target="_blank" rel="noreferrer">GitHub ↗</a>
             </motion.div>
           )}
@@ -198,7 +326,7 @@ function App() {
             </motion.div>
 
             <div className="mini-stats">
-              <div><strong>3</strong><span>games built</span></div>
+              <div><strong>{games.length}</strong><span>playable games</span></div>
               <div><strong>∞</strong><span>ideas to try</span></div>
               <div><strong>1</strong><span>creator mindset</span></div>
             </div>
@@ -250,6 +378,10 @@ function App() {
           </div>
         </section>
 
+        <Collection id="add-ons" kicker="Minecraft" title="Add-ons" description="My Minecraft projects and downloads on GitHub." items={addOns} />
+        <Collection id="projects" kicker="Other creations" title="Movies, apps &amp; experiments" description="Watch a browser-animated movie, try a joke app, or look through the code for a prototype." items={moreProjects} />
+        <JournalSection />
+
         <section id="about" className="section about-section">
           <motion.div
             className="bento bento-main"
@@ -295,7 +427,7 @@ function App() {
             <code>
               <span>const</span> creator = {"{"}<br/>
               &nbsp;&nbsp;curious: <b>true</b>,<br/>
-              &nbsp;&nbsp;games: <b>3</b>,<br/>
+              &nbsp;&nbsp;games: <b>{games.length}</b>,<br/>
               &nbsp;&nbsp;nextIdea: <em>"loading..."</em><br/>
               {"}"};
             </code>
