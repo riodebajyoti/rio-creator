@@ -71,6 +71,7 @@ const addOns = [
     "kicker": "Minecraft Bedrock • Add-on",
     "description": "A Bedrock add-on project for taking on the Warden in Minecraft.",
     "repo": "https://github.com/riodebajyoti/Wardenbreaker",
+    "download": "https://github.com/riodebajyoti/Wardenbreaker/raw/refs/heads/main/Wardenbreaker%20%283%29.mcaddon",
     "icon": "🧩",
     "tags": [
       "Minecraft",
@@ -199,10 +200,16 @@ function GameCard({ game, index }) {
       </div>
 
       <div className="card-actions">
-        {game.play && <a className="button primary small" href={game.play} target="_blank" rel="noreferrer">{game.action || "Play game"} <Arrow /></a>}
-        <a className="text-link" href={game.repo} target="_blank" rel="noreferrer">
-          GitHub <Arrow />
-        </a>
+        {game.download ? (
+          <a className="button primary small" href={game.download} download>Download Wardenbreaker <span aria-hidden="true">↓</span></a>
+        ) : (
+          <>
+          {game.play && <a className="button primary small" href={game.play} target="_blank" rel="noreferrer">{game.action || "Play game"} <Arrow /></a>}
+          <a className="text-link" href={game.repo} target="_blank" rel="noreferrer">
+            GitHub <Arrow />
+          </a>
+          </>
+        )}
       </div>
     </motion.article>
   );
