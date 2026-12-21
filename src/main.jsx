@@ -142,6 +142,13 @@ function Collection({ id, kicker, title, description, items }) {
 
 function JournalSection() {
   const [open, setOpen] = useState(null);
+  useEffect(() => {
+    if (window.location.hash !== "#journal") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("journal")?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   return <section id="journal" className="section projects-section rio-extra" aria-labelledby="journal-heading">
     <div className="section-heading"><div><p className="eyebrow">Field guides &amp; articles</p><h2 id="journal-heading">Journal</h2></div><p className="section-copy">A growing collection of articles on different topics.</p></div>
     <div className="rio-journal-list">
@@ -151,7 +158,7 @@ function JournalSection() {
         return <article className="bento rio-journal-card" key={entry.page}>
           <div className="rio-journal-intro"><img loading="lazy" src={journalBase+entry.image} alt="Satellite view of North Sentinel Island" />
             <div><p className="eyebrow">{entry.category}</p><h3>{entry.title}</h3><p>{entry.description}</p>
-            <div className="card-actions"><button type="button" className="button primary small" aria-expanded={selected} aria-controls={panel} onClick={() => setOpen(selected ? null : entry.page)}>{selected ? 'Close article' : 'Read article'}</button><a className="text-link" href={journalBase+entry.page} target="_blank" rel="noreferrer">Open in new tab <Arrow /></a></div></div>
+            <div className="rio-journal-actions"><button type="button" className="button primary small" aria-expanded={selected} aria-controls={panel} onClick={() => setOpen(selected ? null : entry.page)}>{selected ? 'Close article' : 'Read article'}</button><a className="text-link" href={journalBase+entry.page} target="_blank" rel="noreferrer">Open in new tab <Arrow /></a></div></div>
           </div>
           <div id={panel} hidden={!selected}>{selected && <iframe className="rio-journal-frame" title={entry.title+' article'} src={journalBase+entry.page} />}</div>
         </article>;
@@ -230,7 +237,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <style>{".desktop-links{gap:clamp(9px,1.6vw,23px)}main section[id]{scroll-margin-top:92px}.rio-extra{padding-top:68px;padding-bottom:42px}.rio-journal-list{display:grid;gap:18px}.rio-journal-card{padding:clamp(14px,3vw,30px)}.rio-journal-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(14px,3vw,30px);align-items:center}.rio-journal-intro img{width:100%;height:190px;object-fit:cover;border-radius:13px}.rio-journal-intro h3{margin:.12em 0;font-size:clamp(1.55rem,4vw,2.55rem)}.rio-journal-intro p{color:#c9d5e6}.rio-journal-frame{display:block;width:100%;height:clamp(480px,80vh,850px);border:0;margin-top:22px;border-radius:13px;background:#f3f6f1}.rio-journal-intro button{cursor:pointer;font-family:inherit}@media(max-width:600px){.rio-journal-intro{grid-template-columns:1fr}.rio-journal-intro img{height:158px}}"}</style>
+      <style>{".desktop-links{gap:clamp(9px,1.6vw,23px)}main section[id]{scroll-margin-top:92px}.rio-extra{padding-top:68px;padding-bottom:42px}.rio-journal-list{display:grid;gap:18px}.rio-journal-card{padding:clamp(14px,3vw,30px)}.rio-journal-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(14px,3vw,30px);align-items:center}.rio-journal-intro img{width:100%;height:190px;object-fit:cover;border-radius:13px}.rio-journal-intro h3{margin:.12em 0;font-size:clamp(1.55rem,4vw,2.55rem)}.rio-journal-intro p{color:#c9d5e6}.rio-journal-frame{display:block;width:100%;height:clamp(480px,80vh,850px);border:0;margin-top:22px;border-radius:13px;background:#f3f6f1}.rio-journal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px}.rio-journal-intro button{cursor:pointer;font-family:inherit}@media(max-width:600px){.rio-journal-intro{grid-template-columns:1fr}.rio-journal-intro img{height:158px}}"}</style>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
 
       <header className="nav-wrap">
